@@ -1,0 +1,28 @@
+{
+  "realm": "authcore",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "admin", "description": "AuthCore admin API access" },
+      { "name": "user", "description": "AuthCore standard user" },
+      { "name": "sample:profile-data", "description": "Access to /v1/samples/profile-data" },
+      { "name": "sample:admin-report", "description": "Access to /v1/samples/admin-report" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "authcore-web",
+      "name": "authcore-web",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ]
+}
